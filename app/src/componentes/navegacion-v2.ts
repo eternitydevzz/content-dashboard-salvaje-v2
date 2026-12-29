@@ -87,23 +87,24 @@ const GRUPOS: Record<Grupo, ClaveTexto> = {
   "|Lo mío": "v2.grupo_lo_mio",
 };
 
-/** Lo que se ve. «ajustes» va siempre al final: el menú lo pinta aparte, debajo de los grupos. */
 const MENU: Record<Rol, (Pantalla | Grupo)[]> = {
-  superadmin: ["inicio", "calendario", "metricas", "|Ideas", "competencia", "guiones", "|Crear", "videos", "estilos", "carruseles", "fijados", "jugo", "|Publicar", "publicar", "revision", "trials", "|Equipo", "clientes", "equipo", "clippers", "pagos", "formacion", "ajustes"],
-  admin: ["inicio", "calendario", "metricas", "|Ideas", "competencia", "guiones", "|Crear", "videos", "estilos", "carruseles", "fijados", "jugo", "|Publicar", "publicar", "revision", "trials", "|Equipo", "clientes", "equipo", "clippers", "pagos", "formacion", "ajustes"],
-  director: ["inicio", "calendario", "metricas", "|Ideas", "competencia", "guiones", "|Crear", "videos", "estilos", "carruseles", "fijados", "jugo", "|Publicar", "publicar", "revision", "trials", "|Equipo", "equipo", "clippers", "pagos", "ajustes"],
+  // V2 · Clipping: el menú solo enseña lo del sistema de clippers; lo de crear contenido (ideas, estilos, carruseles…) no sale.
+  superadmin: ["inicio", "calendario", "metricas", "|Crear", "videos", "|Publicar", "publicar", "revision", "|Equipo", "clientes", "equipo", "clippers", "pagos", "formacion", "ajustes"],
+  admin: ["inicio", "calendario", "metricas", "|Crear", "videos", "|Publicar", "publicar", "revision", "|Equipo", "clientes", "equipo", "clippers", "pagos", "formacion", "ajustes"],
+  director: ["inicio", "calendario", "metricas", "|Crear", "videos", "|Publicar", "publicar", "revision", "|Equipo", "equipo", "clippers", "pagos", "ajustes"],
   admin_clippers: ["inicio", "|Equipo", "equipo", "clippers", "pagos", "formacion", "ajustes"],
-  clipper: ["inicio", "calendario", "|Ideas", "competencia", "guiones", "|Crear", "videos", "carruseles", "fijados", "jugo", "|Publicar", "publicar", "revision", "|Lo mío", "pagos", "formacion", "ajustes"],
+  clipper: ["inicio", "calendario", "|Crear", "videos", "|Publicar", "publicar", "revision", "|Lo mío", "pagos", "formacion", "ajustes"],
   usuario: ["inicio", "publicado", "brutos", "ajustes"],
 };
 
 /** Lo que el rol puede abrir aunque no salga en su menú. Quitar algo de aquí le CORTA la pantalla. */
+// shortcut: lo de contenido sigue abriéndose por enlace (otras pantallas lo enlazan); quitarlo de aquí cuando se borren esas pantallas.
 const SIN_ENTRADA: Record<Rol, Pantalla[]> = {
-  superadmin: ["editar", "reels", "cuentas", "marca", "claves", "logs", "errores", "maestro"],
-  admin: ["editar", "reels", "cuentas", "marca", "logs", "errores", "maestro"],
-  director: ["editar", "reels", "cuentas", "marca", "maestro"],
+  superadmin: ["editar", "reels", "cuentas", "marca", "claves", "logs", "errores", "maestro", "competencia", "guiones", "estilos", "carruseles", "fijados", "jugo", "trials"],
+  admin: ["editar", "reels", "cuentas", "marca", "logs", "errores", "maestro", "competencia", "guiones", "estilos", "carruseles", "fijados", "jugo", "trials"],
+  director: ["editar", "reels", "cuentas", "marca", "maestro", "competencia", "guiones", "estilos", "carruseles", "fijados", "jugo", "trials"],
   admin_clippers: ["cuentas", "maestro"],
-  clipper: ["editar", "cuentas", "maestro"],
+  clipper: ["editar", "cuentas", "maestro", "competencia", "guiones", "carruseles", "fijados", "jugo"],
   usuario: ["cuentas", "maestro"],
 };
 

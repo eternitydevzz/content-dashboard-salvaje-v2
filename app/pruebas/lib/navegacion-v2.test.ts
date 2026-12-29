@@ -12,14 +12,14 @@ const APP = path.resolve(__dirname, "../../src/app");
 const forma = (items: ItemMenu[]) => items.map((i) => ("grupo" in i ? `|${TEXTOS.es[i.grupo]}` : i.href));
 
 describe("menuDe(rol): la sección «menus» de docs/maqueta-nueva.html, con Métricas debajo de Calendario (D.7)", () => {
-  const DIRECCION = ["/", "/calendario", "/metricas", "|Ideas", "/competencia", "/guiones", "|Crear", "/videos", "/estilos", "/carruseles", "/fijados", "/jugo", "|Publicar", "/publicar", "/revision", "/trials", "|Equipo"];
+  const DIRECCION = ["/", "/calendario", "/metricas", "|Crear", "/videos", "|Publicar", "/publicar", "/revision", "|Equipo"] /* V2 · Clipping: sin lo de crear contenido */;
   const esperado: Record<Rol, string[]> = {
     superadmin: [...DIRECCION, "/clientes", "/equipo", "/clippers", "/pagos", "/formacion", "/ajustes"],
     admin: [...DIRECCION, "/clientes", "/equipo", "/clippers", "/pagos", "/formacion", "/ajustes"],
     // 19-dic (decisión del dueño): el director tiene Equipo, para fijar la meta diaria de los clippers.
     director: [...DIRECCION, "/equipo", "/clippers", "/pagos", "/ajustes"],
     admin_clippers: ["/", "|Equipo", "/equipo", "/clippers", "/pagos", "/formacion", "/ajustes"],
-    clipper: ["/", "/calendario", "|Ideas", "/competencia", "/guiones", "|Crear", "/videos", "/carruseles", "/fijados", "/jugo", "|Publicar", "/publicar", "/revision", "|Lo mío", "/pagos", "/formacion", "/ajustes"],
+    clipper: ["/", "/calendario", "|Crear", "/videos", "|Publicar", "/publicar", "/revision", "|Lo mío", "/pagos", "/formacion", "/ajustes"],
     usuario: ["/", "/publicado", "/brutos", "/ajustes"],
   };
   for (const rol of ROLES) it(rol, () => expect(forma(menuDe(rol))).toEqual(esperado[rol]));
