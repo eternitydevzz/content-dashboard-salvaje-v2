@@ -14,7 +14,7 @@ const FIRMAS: Record<string, (b: Buffer) => boolean> = {
 };
 
 describe("5B.1 · piezas de la marca", () => {
-  it.each(["logo.png", "bandera.webp", "login-fondo.webp", "jetbrains-mono.woff2", "barlow-400.woff2", "barlow-500.woff2", "barlow-600.woff2", "barlow-700.woff2", "barlow-condensed-600.woff2", "barlow-condensed-700.woff2"])("%s existe y es de su formato", (nombre) => {
+  it.each(["logo.png", "bandera.webp", "login-fondo.webp", "dm-sans.woff2", "jetbrains-mono.woff2", "barlow-400.woff2", "barlow-500.woff2", "barlow-600.woff2", "barlow-700.woff2", "barlow-condensed-600.woff2", "barlow-condensed-700.woff2"])("%s existe y es de su formato", (nombre) => {
     const ruta = path.join(APP, "public/marca", nombre);
     expect(fs.existsSync(ruta)).toBe(true);
     expect(FIRMAS[nombre.split(".")[1]](fs.readFileSync(ruta))).toBe(true);
@@ -27,7 +27,7 @@ describe("5B.1 · piezas de la marca", () => {
 
   it("todo archivo que pide marca.css está en public/", () => {
     const rutas = [...leer("src/app/marca.css").matchAll(/url\(["']?(\/[^"')]+)/g)].map((m) => m[1]);
-    expect(rutas).toHaveLength(10);
+    expect(rutas).toHaveLength(11);
     for (const r of rutas) expect(fs.existsSync(path.join(APP, "public", r)), r).toBe(true);
   });
 

@@ -136,13 +136,13 @@ td[style*="--primario"], .chip[class*="bg-[var(--primario)]"] { --primario: #5c3
 @media (max-width: 760px) { .g4, .g3, .g2 { grid-template-columns: 1fr; } }
 
 /* Logo de Maestria como en la maqueta: la M blanca sobre un cuadro azul degradado (radio 12 px a 40 px, 18 px a 64 px). */
-.logo-maestria { display: inline-grid; place-items: center; flex: none; border-radius: 2px; color: #fff;
+.logo-maestria { display: inline-grid; place-items: center; flex: none; border-radius: 12px; color: #fff;
 background: linear-gradient(135deg, #996506, #221e15); box-shadow: 0 6px 16px -6px rgb(153 101 6 / .7); }
 .logo-maestria > img { width: 62%; height: auto; display: block; }
 /* Logo propio de la marca (docs/superpowers/specs/2026-12-18-logo-sin-placa-blanca-design.md): llena su recuadro como el de Maestria,
    sin placa blanca y sin recolorearlo. data-tono y --logo-color los pone LogoPropio: «oscuro» = degradado de su color (22-38 %,
    como el degradado del de Maestria; claro en ambos temas para que un logo oscuro se lea), «claro» = el marino de Maestria, «fondo» = el color de su propio fondo, sin costura. */
-.logo-propio { display: inline-grid; place-items: center; flex: none; overflow: hidden; border-radius: 2px;
+.logo-propio { display: inline-grid; place-items: center; flex: none; overflow: hidden; border-radius: 12px;
 background: linear-gradient(135deg, color-mix(in srgb, var(--logo-color, var(--primario)) 22%, #fff), color-mix(in srgb, var(--logo-color, var(--primario)) 38%, #fff)); border: 1px solid color-mix(in srgb, var(--logo-color, var(--primario)) 24%, transparent);
 box-shadow: 0 6px 16px -8px rgb(29 27 23 / .35); }
 .dark .logo-propio { border-color: rgb(255 255 255 / .24); box-shadow: 0 6px 16px -6px rgb(0 0 0 / .6); }
@@ -156,26 +156,26 @@ box-shadow: inset 0 1px 0 rgb(255 255 255 / .1), 0 6px 16px -6px rgb(34 30 21 / 
 /* estructura (F1): menú lateral. Flota desde 1024 px (bloque 5B.4); por debajo va en un cajón (☰). */
 .app { display: flex; gap: 16px; padding: 12px; min-height: 100dvh; }
 .app.app-sin-sesion { display: block; max-width: 1200px; margin: 0 auto; }
-.lateral { display: flex; flex-direction: column; padding: 18px 12px 12px; border-radius: 3px; border: 1px solid var(--borde); background: var(--solido); }
+.lateral { display: flex; flex-direction: column; padding: 18px 12px 12px; border-radius: 26px; border: 1px solid var(--borde); background: var(--solido); }
 .marca { display: flex; align-items: center; gap: 11px; padding: 2px 8px 14px; }
 .marca b { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
 .nav { flex: 1; overflow: auto; padding-right: 2px; scrollbar-width: none; }
 .nav .grupo { font-size: 13px; font-weight: 600; color: var(--texto-3); margin: 14px 12px 6px; }
 /* Ajustes, aparte al final, con su raya. */
 .nav .m-pie { margin: 8px 12px 0; height: 9px; background: linear-gradient(var(--borde-fuerte) 0 0) 0 0 / 100% 1px no-repeat; }
-.nav a { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 0 12px; border-radius: 2px; color: var(--texto-2); font-weight: 500; transition: background .2s, color .2s; }
+.nav a { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 0 12px; border-radius: 12px; color: var(--texto-2); font-weight: 500; transition: background .2s, color .2s; }
 .nav a:hover { background: var(--sobre); color: var(--texto); }
 .nav a.on { background: var(--activo); color: var(--activo-tx); font-weight: 600; }
 .nav :focus-visible { outline-offset: -2px; }
 .nav a.on:focus-visible { outline-color: var(--enfasis); outline-offset: 0; }
-.yo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 10px; border-radius: 2px; background: var(--panel-2); border: 1px solid var(--borde); margin-top: 10px; }
+.yo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 10px; border-radius: 16px; background: var(--panel-2); border: 1px solid var(--borde); margin-top: 10px; }
 .yo b { font-size: 12.5px; }
 .yo > .basis-full { height: 0; }
 .yo small { display: block; color: var(--texto-3); font-size: 12px; }
 /* 5B.9 · «by Maestria», fijo: pie del menú y carga. */
 .firma { margin-top: 8px; font: 500 10.5px var(--sans); letter-spacing: 0; text-transform: none; text-indent: 0; text-align: center; color: var(--texto-3); }
 .ava { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 13px; flex: none; background: var(--primario-suave); color: var(--enfasis); }
-.ic { width: 34px; height: 34px; border-radius: 2px; display: grid; place-items: center; color: var(--texto-2); flex: none; }
+.ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--texto-2); flex: none; }
 .ic:hover:not(:disabled) { background: var(--sobre); color: var(--texto); }
 .principal { flex: 1; min-width: 0; max-width: 1200px; margin-inline: auto; display: flex; flex-direction: column; gap: 16px; }
 /* Barra de arriba: sin fondo propio; al bajar, lo que pasa por debajo se difumina (en ::before, para que el panel de la campana, que es fixed, no quede atrapado). */
@@ -1003,7 +1003,7 @@ html[data-marca-propia] .cartel { background: radial-gradient(70% 120% at 100% 0
 .pasos-fila > [aria-current] { color: var(--texto); border-color: var(--enfasis); font-weight: 600; }
 .pasos-fila > [aria-current] > span:first-child { background: var(--activo); color: var(--activo-tx); border-color: transparent; }
 .avance { display: flex; gap: 6px; margin-bottom: 26px; }
-.avance i { flex: 1; height: 5px; border-radius: 2px; background: var(--sobre); }
+.avance i { flex: 1; height: 5px; border-radius: 9px; background: var(--sobre); }
 .avance i.si { background: var(--enfasis); }
 
 /* calendario: el color (--c) dice la cuenta; el icono y la palabra, el estado */

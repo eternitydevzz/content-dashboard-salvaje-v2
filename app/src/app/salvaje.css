@@ -12,7 +12,7 @@ body { font-size: 15.5px; }
 .etq { font-size: 14px; font-weight: 600; }
 .etq::before { display: none; }
 
-/* marco: menú y barra pegados a los bordes; el contenido usa todo el ancho */
+/* marco: la barra de arriba va de borde a borde, por debajo del menú flotante; el contenido usa todo el ancho */
 .app:not(.app-sin-sesion) { gap: 0; padding: 0; }
 .principal { max-width: none; gap: 14px; padding: 0 28px; }
 .app-sin-sesion .principal { padding: 0; }
@@ -24,20 +24,17 @@ body { font-size: 15.5px; }
 .cabecera .redondo:focus-visible { outline-offset: -3px; }
 .cabecera .redondo .num { top: 8px; right: 8px; }
 .buscar { max-width: 460px; height: 40px; border-radius: 2px; background: var(--panel-2); border-color: transparent; }
+@media (min-width: 1024px) { .app:not(.app-sin-sesion) { padding-left: 100px; } .principal { padding: 0 28px 0 0; } .app:not(.app-sin-sesion) .cabecera { margin-left: -100px; padding-left: 100px; } }
 .saludo { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-top: 14px; }
 .saludo .fecha { margin: 0; }
 .tit { margin: 14px 0 0; padding-bottom: 14px; border-bottom: 3px solid var(--texto); }
 
-/* menú: columna negra de arriba abajo, igual en claro y en oscuro; lo elegido, un bloque ámbar de lado a lado */
-.lateral { --texto: #f6f4ef; --texto-2: #cfcbc3; --texto-3: #b3aea5; --enfasis: #f5b544; --borde: rgb(255 255 255 / .15); --borde-fuerte: rgb(255 255 255 / .34); --panel-2: rgb(255 255 255 / .07); --sobre: rgb(255 255 255 / .12); --solido: #0e0e0e; --primario-suave: #33260c; color: var(--texto); background: #0e0e0e; border-width: 0 1px 0 0; border-radius: 0; }
-.nav a { border-radius: 2px; }
-.nav a.on { background: var(--primario); color: var(--sobre-primario); font-weight: 700; }
-.logo-maestria { border-radius: 2px; background: #0e0e0e; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); }
+/* menú: el flotante de siempre, intocable (decisión de Cristian, 29-dic): aquí solo sus colores; negro y ámbar, igual en claro y en oscuro.
+   Conserva su letra y sus esquinas aunque el resto de la app lleve otras. */
+.lateral { --texto: #f6f4ef; --texto-2: #cfcbc3; --texto-3: #b3aea5; --enfasis: #f5b544; --borde: rgb(255 255 255 / .15); --borde-fuerte: rgb(255 255 255 / .34); --panel-2: rgb(255 255 255 / .07); --sobre: rgb(255 255 255 / .12); --solido: #0e0e0e; --primario-suave: #33260c; --sans: "DM Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; --r-campo: 12px; --radius-lg: 8px; font-family: var(--sans); font-size: 15px; color: var(--texto); background: #0e0e0e; }
+.nav a.on { background: var(--primario); color: var(--sobre-primario); }
+.logo-maestria { background: #0e0e0e; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .22); }
 .logo-maestria > img { width: 80%; }
-@media (min-width: 1024px) {
-.app:not(.app-sin-sesion) { padding-left: 72px; }
-.lateral { top: 0; bottom: 0; left: 0; }
-}
 
 /* cajas: rectas, pegadas y con su título en una franja */
 .contenido .dos, .rejilla, .pila { gap: 14px; }
@@ -145,7 +142,7 @@ th, td { padding: 9px 12px; }
 
 @media (max-width: 1000px) { .cartel, html[data-marca-propia] .cartel { background: linear-gradient(168deg, var(--primario) 0 82%, #0e0e0e 82.2%); padding-bottom: 60px; } }
 @media (max-width: 1180px) { :is(.g4, .g3) > .kpi { border-bottom: 1px solid var(--borde); } }
-@media (max-width: 1023px) { .cabecera { padding-left: 0; } .cabecera .boton-menu { border-width: 0 1px 0 0; } .lateral { top: 0; bottom: 0; left: 0; } }
+@media (max-width: 1023px) { .cabecera { padding-left: 0; } .cabecera .boton-menu { border-width: 0 1px 0 0; } }
 @media (max-width: 899px) { .buscar { max-width: none; width: 60px; height: 59px; border-radius: 0; background: none; } }
 @media (max-width: 860px) {
 .principal { padding: 0 14px; }

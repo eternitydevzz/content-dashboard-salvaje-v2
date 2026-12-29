@@ -1,6 +1,7 @@
 /* Marca Salvaje (Salvaje Clipping): letras, tokens y fondo. La cara propia de esta app está en salvaje.css. Todo en local.
    La maqueta marca el claro con data-tema; aquí el oscuro es la clase `.dark` en <html> (lib/tema.ts).
    --ok, --mal, --sombra y --sans también existen en globals.css: aquí no se traen, para no pisarlos. */
+@font-face { font-family: "DM Sans"; font-weight: 300 700; font-display: swap; src: url(/marca/dm-sans.woff2) format("woff2"); }
 @font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url(/marca/barlow-400.woff2) format("woff2"); }
 @font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url(/marca/barlow-500.woff2) format("woff2"); }
 @font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url(/marca/barlow-600.woff2) format("woff2"); }
