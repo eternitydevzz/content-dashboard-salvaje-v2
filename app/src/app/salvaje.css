@@ -119,9 +119,9 @@ th, td { padding: 9px 12px; }
 .rejilla-clips { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px 12px; }
 .v2-galeria { grid-template-columns: repeat(auto-fill, minmax(152px, 1fr)); gap: 12px; }
 
-/* entrada partida en dos: el logo a la izquierda, el formulario a la derecha */
+/* entrada: el logo a la izquierda sobre un resplandor ámbar que se apaga solo (sin línea de corte) y el formulario a la derecha */
 .entrada { place-items: center; }
-.entrada::before, html[data-marca-propia] .entrada::before { background: linear-gradient(90deg, transparent 50%, var(--fondo) 50%), url(/marca/salvaje-logo.png) calc(25vw - min(19vw, 210px)) 52% / min(38vw, 420px) auto no-repeat, radial-gradient(60vw 80vh at 25vw 50%, #57400f, #0e0e0e 72%); }
+.entrada::before, html[data-marca-propia] .entrada::before { background: url(/marca/salvaje-logo.png) calc(25vw - min(17vw, 190px)) 50% / min(34vw, 380px) auto no-repeat, radial-gradient(75vw 95vh at 25vw 50%, #4a360d, #0e0e0e 78%); }
 .entrada > .ventana { box-shadow: none; border: 0; border-top: 6px solid var(--primario); }
 .app:has(.entrada) .barra-entrada { color: var(--texto); }
 .app:has(.entrada) .barra-entrada > a { color: #fff; }
