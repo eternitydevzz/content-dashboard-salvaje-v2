@@ -2,19 +2,19 @@
 // optin-webinar-ai-room-antes.html; colores: «azul clarito de la marca»): un aro fino con cuatro cintas de ondas que
 // respiran dentro, la línea central, el eje punteado y motas alrededor. Se pinta una vez por fotograma en un lienzo
 // propio y se copia a cada esfera que haya en pantalla. Al acelerar() (Maestro piensa o habla) las ondas crecen, van más
-// rápidas y el azul se hace más intenso. Sin canvas 2D, registrar() devuelve null y quedan las manchas de CSS.
+// rápidas y el color se hace más intenso. Sin canvas 2D, registrar() devuelve null y quedan las manchas de CSS.
 const LADO = 360;
 type RGB = [number, number, number];
 const hex = (h: string): RGB => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-// Aro y motas: en reposo, azul clarito; activo, azul de marca con cian
-const REPOSO = ["#4DA3FF", "#7CC4FF", "#BFE6FF", "#FFFFFF", "#BFE6FF", "#7CC4FF", "#38C6FF"].map(hex);
-const ACTIVO = ["#0070F8", "#2E9BFF", "#38C6FF", "#E8F6FF", "#38C6FF", "#2E9BFF", "#0070F8"].map(hex);
+// Aro y motas: en reposo, tono claro de la marca; activo, el fuerte
+const REPOSO = ["#d39423", "#f2b241", "#fbdda0", "#FFFFFF", "#fbdda0", "#f2b241", "#edad3d"].map(hex);
+const ACTIVO = ["#a26c0a", "#ca8b1b", "#edad3d", "#fdf3dd", "#edad3d", "#ca8b1b", "#a26c0a"].map(hex);
 // Cintas: [ondas, velocidad, fase, altura, color activo, color en reposo]
 const CINTAS: [number, number, number, number, RGB, RGB][] = [
-  [1.6, 0.9, 0, 0.74, hex("#38C6FF"), hex("#4DA3FF")],
-  [2.3, 1.25, 2.1, 0.66, hex("#0070F8"), hex("#38C6FF")],
-  [1.1, 0.7, 4.2, 0.78, hex("#7B8CFF"), hex("#2E9BFF")],
-  [2.9, 1.6, 1.3, 0.52, hex("#E8F6FF"), hex("#8CC6FF")],
+  [1.6, 0.9, 0, 0.74, hex("#edad3d"), hex("#d39423")],
+  [2.3, 1.25, 2.1, 0.66, hex("#a26c0a"), hex("#edad3d")],
+  [1.1, 0.7, 4.2, 0.78, hex("#c88919"), hex("#ca8b1b")],
+  [2.9, 1.6, 1.3, 0.52, hex("#fdf3dd"), hex("#f5b646")],
 ];
 const LINEAS = 14;
 const MOTAS = Array.from({ length: 16 }, (_, i) => ({ a: i * 2.39996, r: 0.6 + (((i * 37) % 17) / 17) * 0.55, s: 0.05 + ((i * 13) % 7) / 70, z: ((i * 53) % 11) / 11 }));
